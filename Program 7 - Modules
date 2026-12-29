@@ -1,0 +1,41 @@
+students = {}
+def add_students(id,name,age,department):
+    students[id]={ "Name" : name,
+                   "Age":age,
+                   "Department":department,
+                   "Teacher":"not assinged",
+                   "Days":0,
+                   "Bill":0}
+    return "Student added successfully"
+def assign_teacher(id,teacher):
+    if id in students:
+        students[id]["Teacher"] = teacher
+        return "Teacher Assinged"
+    else:
+        return "Student ID not found"
+
+
+    
+
+import std
+print(" STUDENTS DETAILS : ")
+while True:
+    print("\n STUDENT MANAGEMENT SYSTEM")
+    print("1. ADD STUDENTS")
+    print("2. ASSIGN TEACHER")
+    print("3. EXIT")
+
+    choice = int(input("Enter your choice :"))
+    if choice == 1:
+        id = input("Enter Student ID : ")
+        name = input("Enter Student Name :")
+        age = input("Enter Student Age :")
+        department =input("Enter Student department : ")
+        print(std.add_students(id,name,age,department))
+    elif choice == 2:
+        id = input("Enter Student ID :")
+        teacher = input("Ente Teacher Name :")
+        print(std.assign_teacher(id,teacher))
+    else:
+        print("Invalid Choice")
+        break
